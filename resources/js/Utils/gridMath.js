@@ -76,35 +76,38 @@ export const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' }
 
 /**
  * Color palette for rendering.
- * Simplified with better contrast - warm floors, dark walls.
+ * Uses CSS custom properties so themes can override colors via CSS classes.
+ * See resources/css/app.css for theme definitions.
  */
 export const COLORS = {
-  // Simplified color scheme with better contrast
-  gridBg: 'rgb(249 250 251)', // gray-50 (light mode)
-  gridBgDark: 'rgb(17 24 39)', // gray-900 (dark mode)
-  wall: 'rgb(55 65 81)', // gray-700 - simplified single color
-  wallLight: 'rgb(55 65 81)', // same as wall for consistency
-  wallDark: 'rgb(229 231 235)', // gray-200 (dark mode)
-  floor: 'rgb(254 243 199)', // amber-100 - warm, visible floor
-  floorDark: 'rgb(31 41 55)', // gray-800 (dark mode)
-  floorGlow: 'rgb(254 243 199)', // same as floor for consistency
-  gridLine: 'rgba(156, 163, 175, 0.3)', // gray-400 at 30% opacity - more visible
-
-  // Use actual RGB values for SVG compatibility
-  hoverOverlay: 'rgba(59, 130, 246, 0.2)', // blue-500 at 20%
-  invalidPlacement: 'rgba(239, 68, 68, 0.3)', // red-500 at 30%
-  validPlacement: 'rgba(34, 197, 94, 0.4)', // green-500 at 40%
-
-  // Backward compatibility for existing code
-  valid: 'rgb(34 197 94)', // green-500
-  invalid: 'rgb(239 68 68)', // red-500
-  validBg: 'rgba(34, 197, 94, 0.1)', // green-500 at 10%
-  invalidBg: 'rgba(239, 68, 68, 0.1)', // red-500 at 10%
+  gridBg: 'var(--dungeon-grid-bg)',
+  wall: 'var(--dungeon-wall)',
+  floor: 'var(--dungeon-floor)',
+  gridLine: 'var(--dungeon-grid-line)',
+  hoverOverlay: 'var(--dungeon-hover-overlay)',
+  invalidPlacement: 'var(--dungeon-invalid-placement)',
+  validPlacement: 'var(--dungeon-valid-placement)',
+  valid: 'var(--dungeon-valid)',
+  invalid: 'var(--dungeon-invalid)',
+  validBg: 'var(--dungeon-valid-bg)',
+  invalidBg: 'var(--dungeon-invalid-bg)',
 }
 
 /**
- * Get a fill color for a sub-cell - simplified single color per type.
+ * Available dungeon color themes.
+ * Apply a theme by adding its `cssClass` to a parent element wrapping the grid.
  */
-export function getSubCellFill(isWall, r, c) {
+export const DUNGEON_THEMES = [
+  { id: 'classic', name: 'Classic', cssClass: '' },
+  { id: 'cavern', name: 'Cavern', cssClass: 'dungeon-theme-cavern' },
+  { id: 'inferno', name: 'Inferno', cssClass: 'dungeon-theme-inferno' },
+  { id: 'forest', name: 'Forest', cssClass: 'dungeon-theme-forest' },
+  { id: 'ice', name: 'Ice', cssClass: 'dungeon-theme-ice' },
+]
+
+/**
+ * Get a fill color for a sub-cell.
+ */
+export function getSubCellFill(isWall) {
   return isWall ? COLORS.wall : COLORS.floor
 }

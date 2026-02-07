@@ -30,7 +30,7 @@ function getSubgridRects(subgrid, x, y, opacity = 1, isPreview = false) {
         y: y + r * sp + 0.25,
         w: sp - 0.5,
         h: sp - 0.5,
-        fill: getSubCellFill(isWall, r, c),
+        fill: getSubCellFill(isWall),
         opacity: isPreview ? 0.5 : opacity,
         rx: isWall ? 0 : 0.5,
       })

@@ -89,6 +89,100 @@
     }
 }
 
+/* ─── Dungeon Theme Variables ─── */
+:root {
+    /* Default dungeon theme: Classic */
+    --dungeon-grid-bg: rgb(249 250 251);
+    --dungeon-wall: rgb(55 65 81);
+    --dungeon-floor: rgb(254 243 199);
+    --dungeon-grid-line: rgba(156, 163, 175, 0.3);
+    --dungeon-hover-overlay: rgba(59, 130, 246, 0.2);
+    --dungeon-valid: rgb(34 197 94);
+    --dungeon-invalid: rgb(239 68 68);
+    --dungeon-valid-placement: rgba(34, 197, 94, 0.4);
+    --dungeon-invalid-placement: rgba(239, 68, 68, 0.3);
+    --dungeon-valid-bg: rgba(34, 197, 94, 0.1);
+    --dungeon-invalid-bg: rgba(239, 68, 68, 0.1);
+}
+
+.dark {
+    --dungeon-grid-bg: rgb(17 24 39);
+    --dungeon-wall: rgb(229 231 235);
+    --dungeon-floor: rgb(31 41 55);
+    --dungeon-grid-line: rgba(156, 163, 175, 0.2);
+    --dungeon-hover-overlay: rgba(96, 165, 250, 0.25);
+    --dungeon-valid: rgb(74 222 128);
+    --dungeon-invalid: rgb(248 113 113);
+    --dungeon-valid-placement: rgba(74, 222, 128, 0.35);
+    --dungeon-invalid-placement: rgba(248, 113, 113, 0.3);
+    --dungeon-valid-bg: rgba(74, 222, 128, 0.1);
+    --dungeon-invalid-bg: rgba(248, 113, 113, 0.1);
+}
+
+/* Dungeon Theme: Cavern — cool blue/stone tones */
+.dungeon-theme-cavern {
+    --dungeon-grid-bg: rgb(241 245 249);
+    --dungeon-wall: rgb(71 85 105);
+    --dungeon-floor: rgb(186 230 253);
+    --dungeon-grid-line: rgba(148, 163, 184, 0.3);
+}
+
+.dark .dungeon-theme-cavern,
+.dungeon-theme-cavern.dark {
+    --dungeon-grid-bg: rgb(15 23 42);
+    --dungeon-wall: rgb(203 213 225);
+    --dungeon-floor: rgb(30 41 59);
+    --dungeon-grid-line: rgba(148, 163, 184, 0.2);
+}
+
+/* Dungeon Theme: Inferno — red/orange lava tones */
+.dungeon-theme-inferno {
+    --dungeon-grid-bg: rgb(254 242 242);
+    --dungeon-wall: rgb(127 29 29);
+    --dungeon-floor: rgb(254 215 170);
+    --dungeon-grid-line: rgba(239, 68, 68, 0.2);
+}
+
+.dark .dungeon-theme-inferno,
+.dungeon-theme-inferno.dark {
+    --dungeon-grid-bg: rgb(24 8 8);
+    --dungeon-wall: rgb(252 165 165);
+    --dungeon-floor: rgb(67 20 7);
+    --dungeon-grid-line: rgba(239, 68, 68, 0.15);
+}
+
+/* Dungeon Theme: Forest — green/earth tones */
+.dungeon-theme-forest {
+    --dungeon-grid-bg: rgb(240 253 244);
+    --dungeon-wall: rgb(22 101 52);
+    --dungeon-floor: rgb(187 247 208);
+    --dungeon-grid-line: rgba(34, 197, 94, 0.2);
+}
+
+.dark .dungeon-theme-forest,
+.dungeon-theme-forest.dark {
+    --dungeon-grid-bg: rgb(5 20 10);
+    --dungeon-wall: rgb(134 239 172);
+    --dungeon-floor: rgb(20 51 32);
+    --dungeon-grid-line: rgba(34, 197, 94, 0.15);
+}
+
+/* Dungeon Theme: Ice — blue/white frozen caverns */
+.dungeon-theme-ice {
+    --dungeon-grid-bg: rgb(239 246 255);
+    --dungeon-wall: rgb(30 64 175);
+    --dungeon-floor: rgb(219 234 254);
+    --dungeon-grid-line: rgba(59, 130, 246, 0.2);
+}
+
+.dark .dungeon-theme-ice,
+.dungeon-theme-ice.dark {
+    --dungeon-grid-bg: rgb(8 12 28);
+    --dungeon-wall: rgb(147 197 253);
+    --dungeon-floor: rgb(23 37 84);
+    --dungeon-grid-line: rgba(59, 130, 246, 0.15);
+}
+
 :root {
     --background: hsl(0 0% 100%);
     --foreground: hsl(0 0% 3.9%);
