@@ -56,19 +56,19 @@ function formatProfile(segments: string[]): string {
 
 <template>
     <Sheet :open="open" @update:open="(val) => emit('update:open', val)">
-        <SheetContent side="right" class="w-[400px]">
-            <SheetHeader>
+        <SheetContent side="right" class="w-[400px] p-6">
+            <SheetHeader class="mb-4">
                 <SheetTitle>Cell Details</SheetTitle>
                 <SheetDescription>
                     Information about the selected grid cell
                 </SheetDescription>
             </SheetHeader>
 
-            <div class="mt-4 space-y-3">
+            <div class="space-y-3 text-sm">
                 <!-- How It Works -->
-                <div class="text-xs">
+                <div>
                     <div
-                        class="mb-2 font-medium uppercase tracking-wide text-muted-foreground"
+                        class="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground"
                     >
                         How It Works
                     </div>
@@ -81,9 +81,9 @@ function formatProfile(segments: string[]): string {
                 </div>
 
                 <!-- Edge Indicators Legend -->
-                <div class="text-xs">
+                <div>
                     <div
-                        class="mb-2 font-medium uppercase tracking-wide text-muted-foreground"
+                        class="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground"
                     >
                         Edge Indicators
                     </div>
@@ -118,7 +118,7 @@ function formatProfile(segments: string[]): string {
                     >
                         Half-Tile Demo
                     </div>
-                    <p class="text-xs leading-relaxed text-muted-foreground">
+                    <p class="leading-relaxed text-muted-foreground">
                         Try placing two
                         <strong class="text-foreground">Half Corridors</strong>
                         facing each other — they create one continuous passage
@@ -137,7 +137,7 @@ function formatProfile(segments: string[]): string {
                     >
                         Profiles
                     </div>
-                    <p class="text-xs leading-relaxed text-muted-foreground">
+                    <p class="leading-relaxed text-muted-foreground">
                         Each edge is split into 3 segments. A segment is
                         <span class="text-amber-700 dark:text-amber-400">■ open</span>
                         if those sub-cells are all floor, otherwise
@@ -156,10 +156,10 @@ function formatProfile(segments: string[]): string {
                     >
                         Cell ({{ selectedCell.col }}, {{ selectedCell.row }})
                     </div>
-                    <div class="mb-2 text-sm font-medium">
+                    <div class="mb-2 font-medium">
                         {{ cellData.name }}
                     </div>
-                    <div class="font-mono text-xs space-y-1">
+                    <div class="font-mono space-y-1">
                         <div
                             v-for="dir in ['N', 'E', 'S', 'W']"
                             :key="dir"
@@ -185,7 +185,7 @@ function formatProfile(segments: string[]): string {
                 <!-- Empty State Prompt -->
                 <div
                     v-if="!selectedCell"
-                    class="text-center text-xs italic text-muted-foreground"
+                    class="text-center italic text-muted-foreground"
                 >
                     Hover over a grid cell to see details
                 </div>
