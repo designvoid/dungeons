@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue';
-import { rotateSubgrid, deriveProfiles, COLORS } from '@/Utils/gridMath';
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { ref, onMounted, watch } from 'vue';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import {
     Tooltip,
     TooltipContent,
     TooltipProvider,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { rotateSubgrid, deriveProfiles, COLORS } from '@/Utils/gridMath';
 
 type Tile = {
     id: string;
