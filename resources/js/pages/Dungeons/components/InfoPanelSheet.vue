@@ -56,7 +56,7 @@ function formatProfile(segments: string[]): string {
 
 <template>
     <Sheet :open="open" @update:open="(val) => emit('update:open', val)">
-        <SheetContent side="right" class="w-[400px] p-6">
+        <SheetContent side="right" class="w-[400px] px-4 py-6">
             <SheetHeader class="mb-4">
                 <SheetTitle>Cell Details</SheetTitle>
                 <SheetDescription>
