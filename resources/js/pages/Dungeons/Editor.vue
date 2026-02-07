@@ -151,6 +151,10 @@ function handleRemove(col: number, row: number): void {
 function handleHover(col: number, row: number): void {
     hover.value = { col, row };
     selectedCell.value = { col, row };
+    // Auto-open info panel when hovering over a cell
+    if (!infoPanelOpen.value) {
+        infoPanelOpen.value = true;
+    }
 }
 
 function handleLeave(): void {
