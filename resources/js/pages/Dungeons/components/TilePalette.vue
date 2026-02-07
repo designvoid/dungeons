@@ -1,165 +1,245 @@
-<script setup>
-import { computed } from 'vue'
-import { rotateSubgrid, deriveProfiles, COLORS } from '@/Utils/gridMath'
+<script setup lang="ts">
+import { ref, onMounted, watch, computed } from 'vue';
+import { rotateSubgrid, deriveProfiles, COLORS } from '@/Utils/gridMath';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-const props = defineProps({
-  tiles: Array,
-  selectedId: String,
-  rotation: Number,
-  selectedTile: Object,
-})
+type Tile = {
+    id: string;
+    name: string;
+    subgrid: number[][];
+    description?: string;
+};
 
-const emit = defineEmits(['select', 'setRotation'])
+type Props = {
+    tiles: Tile[];
+    selectedId: string | null;
+    rotation: number;
+    selectedTile: Tile | null;
+};
 
-const C = COLORS
+const props = defineProps<Props>();
+const emit = defineEmits<{
+    select: [id: string];
+    setRotation: [rotation: number];
+}>();
 
-function getPalettePreview(tile) {
-  return props.selectedId === tile.id
-    ? rotateSubgrid(tile.subgrid, props.rotation)
-    : tile.subgrid
+const paletteExpanded = ref(false);
+
+// Load palette state from localStorage
+onMounted(() => {
+    const saved = localStorage.getItem('dungeonPaletteExpanded');
+    if (saved !== null) {
+        paletteExpanded.value = saved === 'true';
+    }
+});
+
+// Save palette state to localStorage
+watch(paletteExpanded, (val) => {
+    localStorage.setItem('dungeonPaletteExpanded', String(val));
+});
+
+const C = COLORS;
+
+function getPalettePreview(tile: Tile) {
+    return props.selectedId === tile.id
+        ? rotateSubgrid(tile.subgrid, props.rotation)
+        : tile.subgrid;
 }
 
-function getProfileSummary(tile) {
-  const rot = props.selectedId === tile.id ? props.rotation : 0
-  const subgrid = rotateSubgrid(tile.subgrid, rot)
-  const profiles = deriveProfiles(subgrid)
-  const dirs = ['N', 'E', 'S', 'W'].filter((d) => profiles[d].some((s) => s === 'open'))
-  return dirs.join('') || '—'
+function getProfileSummary(tile: Tile) {
+    const rot = props.selectedId === tile.id ? props.rotation : 0;
+    const subgrid = rotateSubgrid(tile.subgrid, rot);
+    const profiles = deriveProfiles(subgrid);
+    const dirs = ['N', 'E', 'S', 'W'].filter((d) =>
+        profiles[d].some((s: string) => s === 'open'),
+    );
+    return dirs.join('') || '—';
 }
 </script>
 
 <template>
-  <div class="palette">
-    <div class="palette-header">Tile Palette</div>
-
-    <div
-      v-for="tile in tiles"
-      :key="tile.id"
-      class="tile-item"
-      :class="{ selected: selectedId === tile.id }"
-      @click="emit('select', tile.id)"
+    <Collapsible
+        v-model:open="paletteExpanded"
+        class="flex-shrink-0 border-r bg-card"
+        :class="paletteExpanded ? 'w-[300px]' : 'w-[80px]'"
     >
-      <svg width="36" height="36" viewBox="0 0 36 36">
-        <rect width="36" height="36" :fill="C.gridBg" rx="3" />
-        <template v-for="(row, r) in getPalettePreview(tile)" :key="r">
-          <rect
-            v-for="(cell, c) in row"
-            :key="`${r}-${c}`"
-            :x="c * 6" :y="r * 6"
-            width="5.5" height="5.5"
-            :fill="cell === 1 ? C.wall : C.floor"
-            :rx="cell === 0 ? 0.5 : 0"
-          />
-        </template>
-      </svg>
-      <div>
-        <div class="tile-name" :class="{ active: selectedId === tile.id }">{{ tile.name }}</div>
-        <div class="tile-desc">{{ tile.description || `Opens: ${getProfileSummary(tile)}` }}</div>
-      </div>
-    </div>
+        <div class="flex h-full flex-col">
+            <!-- Toggle button -->
+            <div class="border-b p-2">
+                <CollapsibleTrigger as-child>
+                    <Button variant="ghost" size="sm" class="w-full">
+                        <ChevronRight
+                            v-if="!paletteExpanded"
+                            class="h-4 w-4"
+                        />
+                        <ChevronLeft v-else class="h-4 w-4" />
+                        <span v-if="paletteExpanded" class="ml-2">
+                            Collapse
+                        </span>
+                    </Button>
+                </CollapsibleTrigger>
+            </div>
 
-    <!-- Rotation controls -->
-    <div v-if="selectedTile" class="rotation-panel">
-      <div class="label">ROTATION</div>
-      <div class="rotation-btns">
-        <button
-          v-for="r in [0, 1, 2, 3]"
-          :key="r"
-          class="rot-btn"
-          :class="{ active: rotation === r }"
-          @click="emit('setRotation', r)"
-        >{{ r * 90 }}°</button>
-      </div>
+            <!-- Collapsed view - just icons -->
+            <div
+                v-if="!paletteExpanded"
+                class="flex-1 space-y-2 overflow-y-auto p-2"
+            >
+                <TooltipProvider>
+                    <Tooltip v-for="tile in tiles" :key="tile.id">
+                        <TooltipTrigger as-child>
+                            <button
+                                class="flex h-12 w-full items-center justify-center rounded border transition-colors hover:bg-accent"
+                                :class="
+                                    selectedId === tile.id
+                                        ? 'border-primary bg-primary/10'
+                                        : 'border-border'
+                                "
+                                @click="emit('select', tile.id)"
+                            >
+                                <svg
+                                    width="40"
+                                    height="40"
+                                    viewBox="0 0 36 36"
+                                >
+                                    <rect
+                                        width="36"
+                                        height="36"
+                                        :fill="C.gridBg"
+                                        rx="3"
+                                    />
+                                    <template
+                                        v-for="(row, r) in getPalettePreview(
+                                            tile,
+                                        )"
+                                        :key="r"
+                                    >
+                                        <rect
+                                            v-for="(cell, c) in row"
+                                            :key="`${r}-${c}`"
+                                            :x="c * 6"
+                                            :y="r * 6"
+                                            width="5.5"
+                                            height="5.5"
+                                            :fill="cell === 1 ? C.wall : C.floor"
+                                            :rx="cell === 0 ? 0.5 : 0"
+                                        />
+                                    </template>
+                                </svg>
+                            </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="right">
+                            <p>{{ tile.name }}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
+            </div>
 
-      <div class="profiles-section">
-        <div class="profiles-label">EDGE PROFILES</div>
-        <div v-for="d in ['N', 'E', 'S', 'W']" :key="d" class="profile-row">
-          <span class="dir-label">{{ d }}:</span>
-          <span
-            v-for="(s, i) in selectedTile.profiles[d]"
-            :key="i"
-            class="seg-dot"
-            :class="s"
-          />
+            <!-- Expanded view - full cards -->
+            <CollapsibleContent class="flex-1 overflow-y-auto p-2">
+                <div class="space-y-2">
+                    <Card
+                        v-for="tile in tiles"
+                        :key="tile.id"
+                        class="cursor-pointer transition-colors"
+                        :class="
+                            selectedId === tile.id
+                                ? 'border-primary bg-primary/10'
+                                : 'hover:bg-accent'
+                        "
+                        @click="emit('select', tile.id)"
+                    >
+                        <CardContent class="p-3">
+                            <div class="flex items-start gap-3">
+                                <svg
+                                    width="40"
+                                    height="40"
+                                    viewBox="0 0 36 36"
+                                    class="flex-shrink-0"
+                                >
+                                    <rect
+                                        width="36"
+                                        height="36"
+                                        :fill="C.gridBg"
+                                        rx="3"
+                                    />
+                                    <template
+                                        v-for="(row, r) in getPalettePreview(
+                                            tile,
+                                        )"
+                                        :key="r"
+                                    >
+                                        <rect
+                                            v-for="(cell, c) in row"
+                                            :key="`${r}-${c}`"
+                                            :x="c * 6"
+                                            :y="r * 6"
+                                            width="5.5"
+                                            height="5.5"
+                                            :fill="cell === 1 ? C.wall : C.floor"
+                                            :rx="cell === 0 ? 0.5 : 0"
+                                        />
+                                    </template>
+                                </svg>
+                                <div class="flex-1">
+                                    <div
+                                        class="text-sm font-medium"
+                                        :class="
+                                            selectedId === tile.id
+                                                ? 'text-primary'
+                                                : ''
+                                        "
+                                    >
+                                        {{ tile.name }}
+                                    </div>
+                                    <div class="text-xs text-muted-foreground">
+                                        {{
+                                            tile.description ||
+                                            `Opens: ${getProfileSummary(tile)}`
+                                        }}
+                                    </div>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                <!-- Rotation controls for selected tile -->
+                <Card
+                    v-if="selectedTile"
+                    class="mt-4 border-primary/50 bg-primary/5"
+                >
+                    <CardContent class="p-3">
+                        <div class="mb-2 text-xs font-medium text-muted-foreground">
+                            ROTATION
+                        </div>
+                        <div class="grid grid-cols-4 gap-1">
+                            <Button
+                                v-for="r in [0, 1, 2, 3]"
+                                :key="r"
+                                size="sm"
+                                :variant="rotation === r ? 'default' : 'outline'"
+                                @click="emit('setRotation', r)"
+                            >
+                                {{ r * 90 }}°
+                            </Button>
+                        </div>
+                    </CardContent>
+                </Card>
+            </CollapsibleContent>
         </div>
-      </div>
-    </div>
-  </div>
+    </Collapsible>
 </template>
-
-<style scoped>
-.palette {
-  width: 200px;
-  border-right: 1px solid var(--df-border, #1e1e30);
-  background: var(--df-panel, #101018);
-  overflow-y: auto;
-  padding: 8px 0;
-  flex-shrink: 0;
-}
-.palette-header {
-  padding: 4px 12px 8px;
-  font-size: 10px;
-  color: #666680;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.tile-item {
-  padding: 6px 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-left: 3px solid transparent;
-  transition: background 0.15s;
-}
-.tile-item:hover { background: rgba(255,255,255,0.03); }
-.tile-item.selected {
-  background: rgba(201,169,110,0.1);
-  border-left-color: #c9a96e;
-}
-.tile-name { font-size: 12px; color: #b0b0cc; }
-.tile-name.active { font-weight: 600; color: #c9a96e; }
-.tile-desc { font-size: 9px; color: #666680; }
-
-.rotation-panel {
-  margin: 12px;
-  padding: 8px;
-  background: rgba(201,169,110,0.06);
-  border: 1px solid #1e1e30;
-  border-radius: 6px;
-}
-.label, .profiles-label { color: #666680; font-size: 10px; margin-bottom: 4px; }
-.rotation-btns { display: flex; gap: 4px; }
-.rot-btn {
-  width: 28px; height: 28px;
-  border: 1px solid #1e1e30;
-  background: transparent;
-  color: #666680;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 11px;
-  font-family: inherit;
-}
-.rot-btn.active {
-  border-color: #c9a96e;
-  background: rgba(201,169,110,0.15);
-  color: #c9a96e;
-}
-.profiles-section { margin-top: 8px; }
-.profile-row {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  line-height: 1.8;
-  color: #b0b0cc;
-}
-.dir-label { color: #666680; width: 14px; display: inline-block; }
-.seg-dot {
-  display: inline-block;
-  width: 10px; height: 10px;
-  border-radius: 2px;
-  margin-right: 2px;
-  vertical-align: middle;
-}
-.seg-dot.open { background: #c9a96e; border: 1px solid #a8884a; }
-.seg-dot.solid { background: #2a2a3e; border: 1px solid #444; }
-</style>
