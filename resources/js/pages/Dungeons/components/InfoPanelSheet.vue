@@ -57,7 +57,7 @@ function formatProfile(segments: string[]): string {
 <template>
     <Sheet :open="open" @update:open="(val) => emit('update:open', val)">
         <SheetContent side="right" class="w-[400px] px-4 py-6">
-            <SheetHeader class="mb-4">
+            <SheetHeader class="mb-4 px-0">
                 <SheetTitle>Cell Details</SheetTitle>
                 <SheetDescription>
                     Information about the selected grid cell
