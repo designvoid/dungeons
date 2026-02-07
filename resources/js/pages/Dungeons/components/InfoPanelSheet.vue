@@ -64,115 +64,130 @@ function formatProfile(segments: string[]): string {
                 </SheetDescription>
             </SheetHeader>
 
-            <div class="mt-6 space-y-6">
-                <!-- Coordinates -->
-                <div v-if="selectedCell">
-                    <div class="text-sm font-medium text-muted-foreground">
-                        Coordinates
-                    </div>
-                    <Badge variant="secondary" class="mt-1">
-                        Col {{ selectedCell.col }}, Row {{ selectedCell.row }}
-                    </Badge>
-                </div>
-
-                <!-- Placed Tile Info -->
-                <div v-if="!isEmpty && cellData">
-                    <div class="text-sm font-medium text-muted-foreground">
-                        Placed Tile
-                    </div>
-                    <div class="mt-2 space-y-2">
-                        <div class="text-sm">
-                            <span class="font-medium">Name:</span>
-                            {{ cellData.name }}
-                        </div>
-                        <div class="text-sm">
-                            <span class="font-medium">Rotation:</span>
-                            {{ (cellData.rotation || 0) * 90 }}°
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Edge Indicators -->
-                <Card v-if="!isEmpty && edgeProfiles" class="border-primary/20">
-                    <CardHeader class="pb-3">
-                        <CardTitle class="text-sm">Edge Profiles</CardTitle>
-                    </CardHeader>
-                    <CardContent class="space-y-2">
-                        <div class="font-mono text-sm">
-                            <div class="flex items-center justify-between">
-                                <span class="font-medium">North:</span>
-                                <span>{{ formatProfile(edgeProfiles.N) }}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="font-medium">East:</span>
-                                <span>{{ formatProfile(edgeProfiles.E) }}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="font-medium">South:</span>
-                                <span>{{ formatProfile(edgeProfiles.S) }}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="font-medium">West:</span>
-                                <span>{{ formatProfile(edgeProfiles.W) }}</span>
-                            </div>
-                        </div>
-                        <div
-                            class="mt-3 text-xs text-muted-foreground border-t pt-2"
-                        >
-                            ○ = open exit · ● = solid wall
-                        </div>
-                    </CardContent>
-                </Card>
-
-                <!-- Empty State -->
-                <div
-                    v-if="isEmpty"
-                    class="rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground"
-                >
-                    This cell is empty. Select a tile from the palette, then
-                    click here to place it.
-                </div>
-
+            <div class="mt-4 space-y-3">
                 <!-- How It Works -->
-                <Card v-if="!selectedCell || isEmpty" class="bg-muted/50">
-                    <CardHeader class="pb-3">
-                        <CardTitle class="text-sm">How It Works</CardTitle>
-                    </CardHeader>
-                    <CardContent class="space-y-3 text-sm text-muted-foreground">
-                        <div>
-                            <span class="font-medium text-foreground"
-                                >1. Select a tile</span
-                            >
-                            from the palette on the left
-                        </div>
-                        <div>
-                            <span class="font-medium text-foreground"
-                                >2. Choose rotation</span
-                            >
-                            if needed (0°, 90°, 180°, 270°)
-                        </div>
-                        <div>
-                            <span class="font-medium text-foreground"
-                                >3. Click a grid cell</span
-                            >
-                            to place the tile
-                        </div>
-                        <div>
-                            <span class="font-medium text-foreground"
-                                >4. Right-click</span
-                            >
-                            to remove a placed tile
-                        </div>
-                        <div class="mt-3 border-t pt-3 text-xs">
-                            Tiles must connect properly — edges must match
-                            adjacent tiles (open to open, solid to solid).
-                        </div>
-                    </CardContent>
-                </Card>
+                <div class="text-xs">
+                    <div
+                        class="mb-2 font-medium uppercase tracking-wide text-muted-foreground"
+                    >
+                        How It Works
+                    </div>
+                    <p class="leading-relaxed text-muted-foreground">
+                        Each tile edge has a
+                        <strong class="text-foreground">3-segment profile</strong>
+                        — solid or open per segment. Tiles connect only when
+                        adjacent profiles match exactly.
+                    </p>
+                </div>
 
-                <!-- No Selection -->
-                <div v-if="!selectedCell" class="text-sm text-muted-foreground">
-                    Hover over a grid cell to see its details.
+                <!-- Edge Indicators Legend -->
+                <div class="text-xs">
+                    <div
+                        class="mb-2 font-medium uppercase tracking-wide text-muted-foreground"
+                    >
+                        Edge Indicators
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <div class="h-0.5 w-4 rounded-full bg-green-500"></div>
+                            <span class="text-muted-foreground"
+                                >Connected — profiles match</span
+                            >
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="h-0.5 w-4 rounded-full bg-red-500"></div>
+                            <span class="text-muted-foreground"
+                                >Conflict — profiles differ</span
+                            >
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="h-0.5 w-4 rounded-full bg-gray-500"></div>
+                            <span class="text-muted-foreground"
+                                >Open — awaiting neighbor</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Half-Tile Demo -->
+                <div
+                    class="rounded-md border border-amber-200 bg-amber-50/50 p-2.5 dark:border-amber-900 dark:bg-amber-950/20"
+                >
+                    <div
+                        class="mb-1.5 text-xs font-medium uppercase tracking-wide text-amber-700 dark:text-amber-400"
+                    >
+                        Half-Tile Demo
+                    </div>
+                    <p class="text-xs leading-relaxed text-muted-foreground">
+                        Try placing two
+                        <strong class="text-foreground">Half Corridors</strong>
+                        facing each other — they create one continuous passage
+                        through the seam. Same for
+                        <strong class="text-foreground">Half Rooms</strong>
+                        extending to edges.
+                    </p>
+                </div>
+
+                <!-- Profiles Explanation -->
+                <div
+                    class="rounded-md border border-amber-200 bg-amber-50/50 p-2.5 dark:border-amber-900 dark:bg-amber-950/20"
+                >
+                    <div
+                        class="mb-1.5 text-xs font-medium uppercase tracking-wide text-amber-700 dark:text-amber-400"
+                    >
+                        Profiles
+                    </div>
+                    <p class="text-xs leading-relaxed text-muted-foreground">
+                        Each edge is split into 3 segments. A segment is
+                        <span class="text-amber-700 dark:text-amber-400">■ open</span>
+                        if those sub-cells are all floor, otherwise
+                        <span class="text-gray-700 dark:text-gray-400">■ solid</span>.
+                        Two edges match iff all 3 segments agree.
+                    </p>
+                </div>
+
+                <!-- Hovered/Selected Cell Info -->
+                <div
+                    v-if="!isEmpty && cellData && selectedCell"
+                    class="mt-3 rounded-md border border-primary/40 bg-primary/5 p-2.5"
+                >
+                    <div
+                        class="mb-1.5 text-xs font-medium uppercase tracking-wide text-primary"
+                    >
+                        Cell ({{ selectedCell.col }}, {{ selectedCell.row }})
+                    </div>
+                    <div class="mb-2 text-sm font-medium">
+                        {{ cellData.name }}
+                    </div>
+                    <div class="font-mono text-xs space-y-1">
+                        <div
+                            v-for="dir in ['N', 'E', 'S', 'W']"
+                            :key="dir"
+                            class="flex items-center gap-2"
+                        >
+                            <span class="w-4 text-muted-foreground">{{ dir }}:</span>
+                            <div class="flex gap-1">
+                                <span
+                                    v-for="(seg, i) in edgeProfiles?.[dir]"
+                                    :key="i"
+                                    class="inline-block h-2.5 w-2.5 rounded-sm border"
+                                    :class="
+                                        seg === 'open'
+                                            ? 'border-amber-300 bg-amber-100 dark:border-amber-700 dark:bg-amber-900'
+                                            : 'border-gray-800 bg-gray-700 dark:border-gray-400 dark:bg-gray-300'
+                                    "
+                                ></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State Prompt -->
+                <div
+                    v-if="!selectedCell"
+                    class="text-center text-xs italic text-muted-foreground"
+                >
+                    Hover over a grid cell to see details
                 </div>
             </div>
         </SheetContent>
