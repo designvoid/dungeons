@@ -87,7 +87,7 @@ function formatProfile(segments: string[]): string {
                     >
                         Edge Indicators
                     </div>
-                    <div class="space-y-1.5 pl-0.5">
+                    <div class="space-y-1.5">
                         <div class="flex items-center gap-2.5">
                             <div class="h-0.5 w-4 flex-shrink-0 rounded-full bg-green-500"></div>
                             <span class="text-muted-foreground"
