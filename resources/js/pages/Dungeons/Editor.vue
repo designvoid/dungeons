@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { Head, Link, router, usePage } from '@inertiajs/vue3';
-import TilePalette from '@/Components/Dungeon/TilePalette.vue';
-import DungeonGrid from '@/Components/Dungeon/DungeonGrid.vue';
-import InfoPanel from '@/Components/Dungeon/InfoPanel.vue';
+import { ref, watch } from 'vue';
+import { Head } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
+import AppLayout from '@/layouts/AppLayout.vue';
+import EditorToolbar from './components/EditorToolbar.vue';
+import TilePalette from './components/TilePalette.vue';
+import DungeonGrid from './components/DungeonGrid.vue';
+import InfoPanelSheet from './components/InfoPanelSheet.vue';
 import { useDungeonState } from '@/composables/useDungeonState';
 import { usePlacementValidator } from '@/composables/usePlacementValidator';
 import { index, place, remove } from '@/routes/dungeons';
+import type { BreadcrumbItem } from '@/types';
 
 type Tile = {
     id: number;
@@ -27,7 +31,16 @@ const props = defineProps<{
     dungeon: Dungeon;
 }>();
 
-const page = usePage();
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dungeons',
+        href: index().url,
+    },
+    {
+        title: props.dungeon.name,
+        href: '#',
+    },
+];
 
 const {
     grid,
@@ -40,8 +53,6 @@ const {
     selectedTile,
     selectTile,
     setRotation,
-    cycleRotation,
-    clearSelection,
 } = useDungeonState(props.tiles, props.dungeon);
 
 const { checkPlacement, hoverResult } = usePlacementValidator(
@@ -55,6 +66,23 @@ const { checkPlacement, hoverResult } = usePlacementValidator(
 
 const saving = ref(false);
 const lastError = ref<string | null>(null);
+const infoPanelOpen = ref(false);
+const selectedCell = ref<{ col: number; row: number } | null>(null);
+
+// Load info panel state from sessionStorage
+if (typeof window !== 'undefined') {
+    const saved = sessionStorage.getItem('dungeonInfoPanelOpen');
+    if (saved !== null) {
+        infoPanelOpen.value = saved === 'true';
+    }
+}
+
+// Save info panel state to sessionStorage
+watch(infoPanelOpen, (val) => {
+    if (typeof window !== 'undefined') {
+        sessionStorage.setItem('dungeonInfoPanelOpen', String(val));
+    }
+});
 
 // Clear errors after a few seconds
 watch(lastError, (val) => {
@@ -66,7 +94,6 @@ function handlePlace(col: number, row: number): void {
     const result = checkPlacement(col, row, selectedTile.value);
     if (!result.valid) return;
 
-    // Optimistic update
     const tile = { ...selectedTile.value };
     grid.value[row][col] = tile;
     placedCount.value++;
@@ -88,7 +115,6 @@ function handlePlace(col: number, row: number): void {
                 lastError.value = null;
             },
             onError: (errors) => {
-                // Rollback optimistic update
                 grid.value[row][col] = null;
                 placedCount.value--;
                 saving.value = false;
@@ -103,7 +129,6 @@ function handleRemove(col: number, row: number): void {
     const prev = grid.value[row][col];
     if (!prev) return;
 
-    // Optimistic removal
     grid.value[row][col] = null;
     placedCount.value--;
     saving.value = true;
@@ -115,7 +140,6 @@ function handleRemove(col: number, row: number): void {
             saving.value = false;
         },
         onError: () => {
-            // Rollback
             grid.value[row][col] = prev;
             placedCount.value++;
             saving.value = false;
@@ -126,20 +150,16 @@ function handleRemove(col: number, row: number): void {
 
 function handleHover(col: number, row: number): void {
     hover.value = { col, row };
+    selectedCell.value = { col, row };
 }
 
 function handleLeave(): void {
     hover.value = null;
 }
 
-// Keyboard shortcuts
-function onKeydown(e: KeyboardEvent): void {
-    if (e.key === 'r' || e.key === 'R') cycleRotation();
-    if (e.key === 'Escape') clearSelection();
+function toggleInfoPanel(): void {
+    infoPanelOpen.value = !infoPanelOpen.value;
 }
-
-onMounted(() => window.addEventListener('keydown', onKeydown));
-onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
