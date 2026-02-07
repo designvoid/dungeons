@@ -145,7 +145,7 @@ const interactionCells = computed(() => {
         :x="pos.c * cellSize" :y="pos.r * cellSize"
         :width="cellSize" :height="cellSize"
         fill="transparent"
-        :style="{ cursor: selectedTile ? 'pointer' : 'default' }"
+        :class="selectedTile ? 'cursor-pointer' : 'cursor-default'"
         @mouseenter="emit('hoverCell', pos.c, pos.r)"
         @mouseleave="emit('leaveCell')"
         @click="emit('placeCell', pos.c, pos.r)"
