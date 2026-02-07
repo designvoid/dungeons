@@ -76,19 +76,19 @@ export const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' }
 
 /**
  * Color palette for rendering.
- * Updated to use Tailwind palette.
+ * Simplified with better contrast - warm floors, dark walls.
  */
 export const COLORS = {
-  // Updated to use Tailwind palette
+  // Simplified color scheme with better contrast
   gridBg: 'rgb(249 250 251)', // gray-50 (light mode)
   gridBgDark: 'rgb(17 24 39)', // gray-900 (dark mode)
-  wall: 'rgb(31 41 55)', // gray-800 (light)
-  wallLight: 'rgb(75 85 99)', // gray-600 (lighter wall variation)
-  wallDark: 'rgb(229 231 235)', // gray-200 (dark)
-  floor: 'rgb(243 244 246)', // gray-100 (light)
-  floorDark: 'rgb(31 41 55)', // gray-800 (dark)
-  floorGlow: 'rgb(229 231 235)', // gray-200 (highlighted floor variation)
-  gridLine: 'rgba(209, 213, 219, 0.2)', // gray-300 at 20% opacity
+  wall: 'rgb(55 65 81)', // gray-700 - simplified single color
+  wallLight: 'rgb(55 65 81)', // same as wall for consistency
+  wallDark: 'rgb(229 231 235)', // gray-200 (dark mode)
+  floor: 'rgb(254 243 199)', // amber-100 - warm, visible floor
+  floorDark: 'rgb(31 41 55)', // gray-800 (dark mode)
+  floorGlow: 'rgb(254 243 199)', // same as floor for consistency
+  gridLine: 'rgba(156, 163, 175, 0.3)', // gray-400 at 30% opacity - more visible
 
   // Use actual RGB values for SVG compatibility
   hoverOverlay: 'rgba(59, 130, 246, 0.2)', // blue-500 at 20%
@@ -103,13 +103,8 @@ export const COLORS = {
 }
 
 /**
- * Get a fill color for a sub-cell with slight variation.
+ * Get a fill color for a sub-cell - simplified single color per type.
  */
 export function getSubCellFill(isWall, r, c) {
-  if (isWall) {
-    const shade = (r * 7 + c * 13) % 3
-    return shade === 0 ? COLORS.wall : shade === 1 ? COLORS.wallLight : '#2f2f48'
-  }
-  const shade = (r * 11 + c * 7) % 3
-  return shade === 0 ? COLORS.floor : shade === 1 ? COLORS.floorDark : COLORS.floorGlow
+  return isWall ? COLORS.wall : COLORS.floor
 }
