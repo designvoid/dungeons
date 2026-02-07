@@ -87,21 +87,21 @@ function formatProfile(segments: string[]): string {
                     >
                         Edge Indicators
                     </div>
-                    <div class="space-y-1.5">
-                        <div class="flex items-center gap-2">
-                            <div class="h-0.5 w-4 rounded-full bg-green-500"></div>
+                    <div class="space-y-1.5 pl-0.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="h-0.5 w-4 flex-shrink-0 rounded-full bg-green-500"></div>
                             <span class="text-muted-foreground"
                                 >Connected — profiles match</span
                             >
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="h-0.5 w-4 rounded-full bg-red-500"></div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="h-0.5 w-4 flex-shrink-0 rounded-full bg-red-500"></div>
                             <span class="text-muted-foreground"
                                 >Conflict — profiles differ</span
                             >
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="h-0.5 w-4 rounded-full bg-gray-500"></div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="h-0.5 w-4 flex-shrink-0 rounded-full bg-gray-500"></div>
                             <span class="text-muted-foreground"
                                 >Open — awaiting neighbor</span
                             >
