@@ -90,6 +90,14 @@ watch(lastError, (val) => {
 });
 
 function handlePlace(col: number, row: number): void {
+    // If clicking on a placed tile, store the reference for info panel
+    const existingTile = grid.value[row][col];
+    if (existingTile) {
+        selectedCell.value = { col, row };
+        return;
+    }
+
+    // Otherwise, place a new tile if one is selected
     if (!selectedTile.value) return;
     const result = checkPlacement(col, row, selectedTile.value);
     if (!result.valid) return;
@@ -150,11 +158,6 @@ function handleRemove(col: number, row: number): void {
 
 function handleHover(col: number, row: number): void {
     hover.value = { col, row };
-    selectedCell.value = { col, row };
-    // Auto-open info panel when hovering over a cell
-    if (!infoPanelOpen.value) {
-        infoPanelOpen.value = true;
-    }
 }
 
 function handleLeave(): void {
