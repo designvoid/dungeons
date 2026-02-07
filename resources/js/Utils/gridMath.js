@@ -76,25 +76,30 @@ export const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' }
 
 /**
  * Color palette for rendering.
+ * Updated to use Tailwind palette.
  */
 export const COLORS = {
-  bg: '#0d0d12',
-  gridBg: '#13131d',
-  gridLine: '#1e1e30',
-  wall: '#2a2a3e',
-  wallLight: '#353550',
-  floor: '#c9a96e',
-  floorDark: '#a8884a',
-  floorGlow: '#e0c080',
-  valid: '#2ecc71',
-  invalid: '#e74c3c',
-  validBg: 'rgba(46,204,113,0.08)',
-  invalidBg: 'rgba(231,76,60,0.08)',
-  accent: '#c9a96e',
-  textDim: '#666680',
-  text: '#b0b0cc',
-  panelBg: '#101018',
-  panelBorder: '#1e1e30',
+  // Updated to use Tailwind palette
+  gridBg: 'rgb(249 250 251)', // gray-50 (light mode)
+  gridBgDark: 'rgb(17 24 39)', // gray-900 (dark mode)
+  wall: 'rgb(31 41 55)', // gray-800 (light)
+  wallLight: 'rgb(75 85 99)', // gray-600 (lighter wall variation)
+  wallDark: 'rgb(229 231 235)', // gray-200 (dark)
+  floor: 'rgb(243 244 246)', // gray-100 (light)
+  floorDark: 'rgb(31 41 55)', // gray-800 (dark)
+  floorGlow: 'rgb(229 231 235)', // gray-200 (highlighted floor variation)
+  gridLine: 'rgba(209, 213, 219, 0.2)', // gray-300 at 20% opacity
+
+  // Use actual RGB values for SVG compatibility
+  hoverOverlay: 'rgba(59, 130, 246, 0.2)', // blue-500 at 20%
+  invalidPlacement: 'rgba(239, 68, 68, 0.3)', // red-500 at 30%
+  validPlacement: 'rgba(34, 197, 94, 0.4)', // green-500 at 40%
+
+  // Backward compatibility for existing code
+  valid: 'rgb(34 197 94)', // green-500
+  invalid: 'rgb(239 68 68)', // red-500
+  validBg: 'rgba(34, 197, 94, 0.1)', // green-500 at 10%
+  invalidBg: 'rgba(239, 68, 68, 0.1)', // red-500 at 10%
 }
 
 /**
